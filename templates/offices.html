@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}Office Directory | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow">CAMPUS DIRECTORY</span>
+    <h1>Office & Department Directory</h1>
+    <p>Find university offices, departments and their locations easily.</p>
+  </div>
+</section>
+
+<section class="browse-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow dark-eyebrow">CAMPUS OFFICES</span>
+        <h2>Find an Office</h2>
+        <p>Search by office name, department, building, floor or room.</p>
+      </div>
+    </div>
+
+    <form method="GET" action="{{ url_for('office_directory') }}" class="filter-panel">
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="text" name="q"
+               placeholder="Search office..."
+               value="{{ q }}">
+      </div>
+
+      <select name="category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat['category'] }}"
+          {% if category == cat['category'] %}selected{% endif %}>
+          {{ cat['category'] }}
+        </option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" class="btn btn-primary">Search</button>
+
+      <a href="{{ url_for('office_directory') }}" class="clear-link">Clear</a>
+
+    </form>
+
+    <div class="results-line">
+      <span><strong>{{ offices|length }}</strong> Offices Found</span>
+    </div>
+
+    {% if offices %}
+
+    <div class="item-grid">
+
+      {% for office in offices %}
+
+      <article class="item-card service-card">
+
+    {% if office['image'] %}
+    <div class="office-image">
+        <img
+            src="{{ url_for('static', filename='uploads/' ~ office['image']) }}"
+            alt="{{ office['office_name'] }}"
+            loading="lazy"
+        >
+    </div>
+    {% else %}
+    <div class="item-symbol">🏢</div>
+    {% endif %}
+
+        <h3>{{ office['office_name'] }}</h3>
+
+        <p class="item-description">
+          {{ office['category'] }}
+          {% if office['department'] %}
+          <br>{{ office['department'] }}
+          {% endif %}
+        </p>
+
+        <div class="item-meta">
+          <span>🏢 {{ office['building'] }}</span>
+          <span>🏬 Floor {{ office['floor'] }}</span>
+          <span>🚪 Room {{ office['room'] }}</span>
+        </div>
+
+        {% if office['description'] %}
+        <p class="muted">{{ office['description'] }}</p>
+        {% endif %}
+
+      </article>
+
+      {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+      <div class="empty-icon">🏢</div>
+      <h3>No Offices Found</h3>
+      <p>There are no office records yet, or your search returned no results.</p>
+    </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

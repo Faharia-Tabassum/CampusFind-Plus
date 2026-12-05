@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}Suggest a New Facility | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="container facility-form-container">
+
+    <div class="form-heading">
+        <h2>Suggest a New Facility</h2>
+        <p>Suggest a new facility that would improve our campus.</p>
+    </div>
+
+    <form method="POST" class="facility-form">
+
+        <div class="form-group">
+            <label>Facility Name *</label>
+            <input type="text"
+                   name="facility_name"
+                   placeholder="Enter facility name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Category *</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Academic">Academic</option>
+                <option value="Administrative">Administrative</option>
+                <option value="Medical">Medical</option>
+                <option value="Food">Food</option>
+                <option value="Sports">Sports</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Building *</label>
+            <input type="text"
+                   name="building"
+                   placeholder="Enter building name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Floor</label>
+            <input type="text"
+                   name="floor"
+                   placeholder="Enter floor">
+        </div>
+
+        <div class="form-group">
+            <label>Room</label>
+            <input type="text"
+                   name="room"
+                   placeholder="Enter room number">
+        </div>
+
+        <div class="form-group full-width">
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Describe the suggested facility..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Student Name *</label>
+            <input type="text"
+                   name="student_name"
+                   placeholder="Enter your name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Student Email *</label>
+            <input type="email"
+                   name="student_email"
+                   placeholder="Enter your email"
+                   required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Submit Suggestion</button>
+            <a href="{{ url_for('facilities_directory') }}">Cancel</a>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

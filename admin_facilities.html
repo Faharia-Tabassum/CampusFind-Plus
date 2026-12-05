@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Manage Campus Facilities</h2>
+
+    <a href="{{ url_for('add_facility') }}" class="btn">
+        + Add New Facility
+    </a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Facility Name</th>
+                <th>Category</th>
+                <th>Building</th>
+                <th>Floor</th>
+                <th>Room</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for facility in facilities %}
+            <tr>
+                <td>
+                    {% if facility['image'] %}
+                    <img src="{{ url_for('static', filename='uploads/' + facility['image']) }}"
+                         width="60" height="50">
+                    {% else %}
+                    No Image
+                    {% endif %}
+                </td>
+
+                <td>{{ facility['facility_name'] }}</td>
+                <td>{{ facility['category'] }}</td>
+                <td>{{ facility['building'] }}</td>
+                <td>{{ facility['floor'] }}</td>
+                <td>{{ facility['room'] or 'N/A' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No facilities added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

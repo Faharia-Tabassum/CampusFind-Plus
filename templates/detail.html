@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | CampusFind{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><div class="eyebrow">REPORT DETAILS</div><h1>{{ item.title }}</h1><p>Help make a successful return possible.</p></div></section>
+<section class="container detail-section">
+  <article class="detail-card">
+    <div class="card-top"><span class="status-badge {{ item.status|lower }}">{{ item.status }}</span><span class="category">{{ item.category }}</span></div>
+    {% if item.image %}
+  <div class="item-image detail-image">
+    <img
+      src="{{ url_for('static', filename='uploads/' ~ item.image) }}"
+      alt="{{ item.title }}"
+    >
+  </div>
+{% endif %}
+    <h2>{{ item.title }}</h2><p class="detail-description">{{ item.description }}</p>
+    <div class="detail-facts"><div><small>LOCATION</small><strong>{{ item.location }}</strong></div><div><small>DATE</small><strong>{{ item.item_date }}</strong></div><div><small>POSTED BY</small><strong>{{ item.contact_name }}</strong></div></div>
+    <div class="contact-box">
+    <div>
+        <h3>Contact the reporter</h3>
+        <p>Use this email to discuss the item and arrange a safe return.</p>
+    </div>
+
+    <a
+        href="https://mail.google.com/mail/?view=cm&fs=1&to={{ item.contact_email|urlencode }}&su={{ ('CampusFind - ' ~ item.title)|urlencode }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="color: #2864dc; font-weight: 700;"
+    >
+        <span>✉ {{ item.contact_email }}</span>
+    </a>
+</div>
+    <a class="back-link" href="{{ url_for('index') }}">← Back to all reports</a>
+  </article>
+</section>
+{% endblock %}

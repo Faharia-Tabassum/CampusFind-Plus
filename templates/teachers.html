@@ -1,0 +1,111 @@
+
+{% extends "base.html" %}
+
+{% block title %}Teacher Directory | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">CAMPUS DIRECTORY</span>
+        <h1>Teacher Directory</h1>
+        <p>Find teachers, departments and office locations easily.</p>
+    </div>
+</section>
+
+<section class="browse-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow dark-eyebrow">OUR FACULTY</span>
+                <h2>Find Your Teachers</h2>
+                <p>Search by name, designation, department or office room.</p>
+            </div>
+        </div>
+
+        <form method="GET" action="{{ url_for('teacher_directory') }}"
+              class="filter-panel">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" name="q"
+                       placeholder="Search teacher..."
+                       value="{{ q }}">
+            </div>
+
+            <select name="department">
+                <option value="">All Departments</option>
+
+                {% for dept in departments %}
+                <option value="{{ dept['department'] }}"
+                    {% if department == dept['department'] %}selected{% endif %}>
+                    {{ dept['department'] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+            <a href="{{ url_for('teacher_directory') }}" class="clear-link">
+                Clear
+            </a>
+
+        </form>
+
+        <div class="results-line">
+            <span><strong>{{ teachers|length }}</strong> Teachers Found</span>
+        </div>
+
+        {% if teachers %}
+
+        <div class="item-grid">
+
+            {% for teacher in teachers %}
+
+            <article class="item-card service-card">
+
+                <div class="item-symbol">♙</div>
+
+                <h3>{{ teacher['full_name'] }}</h3>
+
+                <p class="item-description">
+                    {{ teacher['designation'] }}<br>
+                    {{ teacher['department'] }}
+                </p>
+
+                <div class="item-meta">
+                    <span>🏢 {{ teacher['building'] }}</span>
+                    <span>🚪 Room {{ teacher['room'] }}</span>
+                </div>
+
+                {% if teacher['email'] %}
+                <p class="muted">{{ teacher['email'] }}</p>
+                {% endif %}
+
+                {% if teacher['phone'] %}
+                <p class="muted">{{ teacher['phone'] }}</p>
+                {% endif %}
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">♙</div>
+            <h3>No Teachers Found</h3>
+            <p>There are no teacher records yet, or your search returned no results.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

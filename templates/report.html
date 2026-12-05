@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Report an item | CampusFind{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><div class="eyebrow">HELP THE COMMUNITY</div><h1>Report an item</h1><p>Share the details so the right person can find it.</p></div></section>
+<section class="container form-section">
+  <form class="form-card" method="post" id="reportForm" enctype="multipart/form-data">
+    <div class="form-intro"><h2>Item information</h2><p>Fields marked with * are required.</p></div>
+    <div class="form-grid">
+      <label class="full">Report type *<div class="choice-row">
+        <label class="choice"><input type="radio" name="status" value="Lost" {% if data.get('status','Lost') == 'Lost' %}checked{% endif %}><span>⌕ Lost item</span></label>
+        <label class="choice"><input type="radio" name="status" value="Found" {% if data.get('status') == 'Found' %}checked{% endif %}><span>✓ Found item</span></label>
+      </div></label>
+      <label>Item name *<input name="title" required maxlength="100" placeholder="e.g. Black wallet" value="{{ data.get('title','') }}"></label>
+      <label>Category *<select name="category" required><option value="">Choose category</option>{% for cat in ['Electronics','Books & Notes','ID & Cards','Bags & Accessories','Clothing','Keys','Other'] %}<option {% if data.get('category') == cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select></label>
+     <label class="full">
+    Description (Optional)
+    <textarea name="description" rows="4" maxlength="1000"
+    placeholder="Describe the item, its color, brand or any identifying details...">{{ data.get('description','') }}</textarea>
+</label>
+      <label class="full">
+    Item Image (Optional)
+    <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+    <small>Upload an image of the item. JPG, JPEG, PNG or WEBP. Maximum size: 5 MB.</small>
+</label>
+      <label>Location *<input name="location" required placeholder="e.g. Library, Room 204" value="{{ data.get('location','') }}"></label>
+      <label>Date *<input type="date" name="item_date" required value="{{ data.get('item_date','') }}"></label>
+    </div>
+    <div class="form-intro contact-intro"><h2>Contact information</h2><p>People can use these details to contact you.</p></div>
+    <div class="form-grid">
+      <label>Your name *<input name="contact_name" required value="{{ data.get('contact_name','') }}" placeholder="Your full name"></label>
+      <label>Email address *<input type="email" name="contact_email" required value="{{ data.get('contact_email','') }}" placeholder="you@example.com"></label>
+    </div>
+    <div class="privacy-note">ⓘ Please do not include passwords, private identification numbers or other sensitive information in your report.</div>
+    <div class="form-actions"><a class="btn btn-light" href="{{ url_for('index') }}">Cancel</a><button class="btn btn-primary" type="submit">Submit report →</button></div>
+  </form>
+</section>
+{% endblock %}

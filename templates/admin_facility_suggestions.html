@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Facility Suggestions | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="container" style="padding-top:30px; padding-bottom:40px;">
+
+    <div style="margin-bottom:25px;">
+        <h2>Manage Facility Suggestions</h2>
+        <p>Review facility suggestions submitted by students.</p>
+    </div>
+
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Facility Name</th>
+                    <th>Category</th>
+                    <th>Building</th>
+                    <th>Floor</th>
+                    <th>Room</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for suggestion in suggestions %}
+                <tr>
+                    <td>{{ suggestion['student_name'] }}</td>
+                    <td>{{ suggestion['student_email'] }}</td>
+                    <td>{{ suggestion['facility_name'] }}</td>
+                    <td>{{ suggestion['category'] }}</td>
+                    <td>{{ suggestion['building'] }}</td>
+                    <td>{{ suggestion['floor'] or '-' }}</td>
+                    <td>{{ suggestion['room'] or '-' }}</td>
+                    <td>{{ suggestion['description'] or '-' }}</td>
+                    <td>{{ suggestion['status'] }}</td>
+                    <td>
+                        {% if suggestion['status'] == 'Pending' %}
+
+                        <form method="POST"
+                              action="{{ url_for('approve_facility_suggestion', suggestion_id=suggestion['id']) }}"
+                              style="margin-bottom:5px;">
+                            <button type="submit">Approve</button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('reject_facility_suggestion', suggestion_id=suggestion['id']) }}">
+                            <button type="submit">Reject</button>
+                        </form>
+
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="10" style="text-align:center;">
+                        No facility suggestions submitted yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

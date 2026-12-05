@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}CampusFind+ | Smart Campus Assistance{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="container hero-content">
+
+    <div class="eyebrow">
+      <span class="dot"></span>
+      SMART CAMPUS ASSISTANCE PLATFORM
+    </div>
+
+    <h1>
+      Everything Your<br>
+      <span>Campus Needs.</span>
+    </h1>
+
+    <p>
+      Your one-stop campus assistance platform.
+      Find lost items, locate teachers, explore offices
+      and discover important campus facilities easily.
+    </p>
+
+   <div class="hero-actions">
+  <a class="btn btn-primary" href="#services">
+    Explore Services →
+  </a>
+</div>
+
+  </div>
+
+  <div class="hero-decoration decoration-one"></div>
+  <div class="hero-decoration decoration-two"></div>
+</section>
+
+
+<!-- CAMPUS SERVICES -->
+<section class="container browse-section" id="services">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow dark-eyebrow">OUR SERVICES</div>
+      <h2>Explore Campus Services</h2>
+      <p class="muted">
+        Everything you need to navigate your campus life.
+      </p>
+    </div>
+  </div>
+
+
+  <div class="item-grid">
+<!-- LOST AND FOUND -->
+<a href="{{ url_for('lost_found') }}" class="item-card service-card service-card-link">
+
+  <div class="item-symbol">⌕</div>
+
+  <h3>Lost & Found Management</h3>
+
+  <p class="item-description">
+    Report lost items, submit found items and search
+    for belongings reported by other students.
+  </p>
+
+  <span class="service-status">Explore Items →</span>
+
+</a>
+
+
+   <!-- TEACHER DIRECTORY -->
+<a href="{{ url_for('teacher_directory') }}"
+   class="item-card service-card service-card-link"
+   id="teachers">
+
+  <div class="item-symbol">♙</div>
+
+  <h3>Teacher Directory</h3>
+
+  <p class="item-description">
+    Find teacher names, designations, departments,
+    office rooms and contact information.
+  </p>
+
+  <span class="service-status">Explore Teachers →</span>
+
+</a>
+
+
+<!-- OFFICE DIRECTORY -->
+<a href="{{ url_for('office_directory') }}"
+   class="item-card service-card service-card-link"
+   id="offices">
+
+  <div class="item-symbol">▦</div>
+
+  <h3>Office & Department Directory</h3>
+
+  <p class="item-description">
+    Locate department offices, chairman offices,
+    accounts office and other administrative offices.
+  </p>
+
+  <span class="service-status">Explore Directory →</span>
+
+</a>
+
+
+
+   <!-- CAMPUS FACILITIES -->
+<a href="{{ url_for('facilities_directory') }}"
+   class="item-card service-card service-card-link"
+   id="facilities">
+
+  <div class="item-symbol">⌖</div>
+
+  <h3>Campus Facilities Locator</h3>
+
+  <p class="item-description">
+    Discover libraries, laboratories, classrooms,
+    cafeterias and other important campus facilities.
+  </p>
+
+  <span class="service-status">Explore Directory →</span>
+
+</a>
+<!-- ADMIN MANAGEMENT -->
+<a href="{{ url_for('admin_login') }}"
+   class="item-card service-card service-card-link">
+
+  <div class="item-symbol">⚙</div>
+
+  <h3>Admin Management</h3>
+
+  <p class="item-description">
+    Manage campus information, teacher records,
+    facilities and lost and found reports.
+  </p>
+
+  <span class="service-status">Admin Login →</span>
+
+</a>
+
+  </div>
+
+</section>
+
+
+
+
+{% endblock %}

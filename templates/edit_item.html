@@ -1,0 +1,145 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Post | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="container structured-edit-page">
+
+    <div class="structured-edit-card">
+
+        <div class="structured-edit-header">
+            <h2>Edit Lost & Found Post</h2>
+            <p>Update the information about this item.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <!-- SECTION 1: ITEM INFORMATION -->
+            <div class="form-section">
+
+                <h3>01. Item Information</h3>
+                <p>Provide the basic details of the item.</p>
+
+                <div class="structured-form-grid">
+
+                    <div class="form-group">
+                        <label>Item Name *</label>
+                        <input type="text" name="title"
+                               value="{{ data.get('title', '') }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <input type="text" name="category"
+                               value="{{ data.get('category', '') }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select name="status" required>
+                            <option value="Lost" {% if data.get('status') == 'Lost' %}selected{% endif %}>Lost</option>
+                            <option value="Found" {% if data.get('status') == 'Found' %}selected{% endif %}>Found</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" name="item_date"
+                               value="{{ data.get('item_date', '') }}" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="description" rows="4">{{ data.get('description', '') }}</textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SECTION 2: LOCATION -->
+            <div class="form-section">
+
+                <h3>02. Location Information</h3>
+                <p>Where was the item lost or found?</p>
+
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" name="location"
+                           value="{{ data.get('location', '') }}" required>
+                </div>
+
+            </div>
+
+            <!-- SECTION 3: CONTACT -->
+            <div class="form-section">
+
+                <h3>03. Contact Information</h3>
+                <p>Contact details of the person who submitted the report.</p>
+
+                <div class="structured-form-grid">
+
+                    <div class="form-group">
+                        <label>Contact Name *</label>
+                        <input type="text" name="contact_name"
+                               value="{{ data.get('contact_name', '') }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Email *</label>
+                        <input type="email" name="contact_email"
+                               value="{{ data.get('contact_email', '') }}" required>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SECTION 4: IMAGE -->
+            <div class="form-section">
+
+                <h3>04. Item Image</h3>
+                <p>Manage the image associated with this report.</p>
+
+                <div class="form-group">
+                    <label>Current Image</label>
+
+                    {% if item['image'] %}
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + item['image']) }}"
+                        width="150"
+                        alt="Current item image">
+                    {% else %}
+                    <p>No image uploaded.</p>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label>Upload New Image (Optional)</label>
+                    <input type="file" name="image"
+                           accept=".jpg,.jpeg,.png,.webp">
+                    <small>Allowed formats: JPG, JPEG, PNG and WEBP.</small>
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="structured-form-actions">
+
+                <a href="{{ url_for('admin_dashboard') }}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="update-btn">
+                    Update Post
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

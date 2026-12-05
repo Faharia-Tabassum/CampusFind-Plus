@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Facility Feedback | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="container facility-form-container">
+
+    <div class="form-heading">
+        <h2>Facility Feedback</h2>
+        <p>Share your feedback about campus facilities.</p>
+    </div>
+
+    <form method="POST" class="facility-form">
+
+        <div class="form-group">
+            <label>Student Name *</label>
+            <input type="text" name="student_name"
+                   placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Student Email *</label>
+            <input type="email" name="student_email"
+                   placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Select Facility *</label>
+            <select name="facility_id" required>
+                <option value="">Select a Facility</option>
+
+                {% for facility in facilities %}
+                <option value="{{ facility['id'] }}">
+                    {{ facility['facility_name'] }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Feedback Type *</label>
+            <select name="feedback_type" required>
+                <option value="">Select Feedback Type</option>
+                <option value="Suggestion">Suggestion</option>
+                <option value="Complaint">Complaint</option>
+                <option value="Appreciation">Appreciation</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Your Message *</label>
+            <textarea name="message"
+                      placeholder="Write your feedback here..."
+                      required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Submit Feedback</button>
+            <a href="{{ url_for('facilities_directory') }}">Cancel</a>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

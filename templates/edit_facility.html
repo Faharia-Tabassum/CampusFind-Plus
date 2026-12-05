@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Facility | CampusFind+{% endblock %}
+
+{% block content %}
+<section class="container facility-form-container">
+
+    <div class="form-heading">
+        <h2>Edit Campus Facility</h2>
+        <p>Update the facility information below.</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="facility-form">
+
+        <div class="form-group">
+            <label>Facility Name *</label>
+            <input type="text" name="facility_name"
+                   value="{{ data.get('facility_name', '') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Category *</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                {% for cat in ['Academic', 'Food', 'Health', 'Religious', 'Recreation', 'Other'] %}
+                <option value="{{ cat }}" {% if data.get('category') == cat %}selected{% endif %}>
+                    {{ cat }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Campus *</label>
+            <select name="campus" required>
+                <option value="">Select Campus</option>
+                {% for c in ['Male Campus', 'Female Campus', 'Common Area'] %}
+                <option value="{{ c }}" {% if data.get('campus') == c %}selected{% endif %}>
+                    {{ c }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Location Type *</label>
+            <select name="location_type" required>
+                <option value="">Select Location Type</option>
+                {% for loc in ['Inside Building', 'Outside Building'] %}
+                <option value="{{ loc }}" {% if data.get('location_type') == loc %}selected{% endif %}>
+                    {{ loc }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Opening Hours</label>
+            <input type="text" name="opening_hours"
+                   value="{{ data.get('opening_hours', '') }}">
+        </div>
+
+        <div class="form-group">
+            <label>Contact Information</label>
+            <input type="text" name="contact_info"
+                   value="{{ data.get('contact_info', '') }}">
+        </div>
+
+        <div class="form-group full-width">
+            <label>Facility Description</label>
+            <textarea name="description">{{ data.get('description', '') }}</textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Current Facility Image</label>
+
+            {% if facility['image'] %}
+            <img src="{{ url_for('static', filename='uploads/' + facility['image']) }}"
+                 width="120" alt="Current facility image">
+            {% else %}
+            <p>No image uploaded.</p>
+            {% endif %}
+
+            <label>Choose New Image (Optional)</label>
+            <input type="file" name="image"
+                   accept=".jpg,.jpeg,.png,.webp">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Update Facility</button>
+            <a href="{{ url_for('manage_facilities') }}">Cancel</a>
+        </div>
+
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Not found | CampusFind{% endblock %}
+{% block content %}<section class="empty-state error-page"><div class="empty-icon">?</div><h1>Page not found</h1><p>The page or report you're looking for doesn't exist.</p><a class="btn btn-primary" href="{{ url_for('index') }}">Go home</a></section>{% endblock %}

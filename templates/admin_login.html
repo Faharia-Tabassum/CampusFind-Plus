@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Admin login | CampusFind{% endblock %}
+{% block content %}
+<section class="login-section">
+  <form class="login-card" method="post"><div class="admin-icon">⚙</div><div class="eyebrow dark-eyebrow">RESTRICTED AREA</div><h1>Admin login</h1><p class="muted">Sign in to manage community reports.</p>
+    <label>Username<input name="username" required autocomplete="username" placeholder="Admin username"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Password"></label>
+    <button class="btn btn-primary btn-wide" type="submit">Sign in →</button>
+    
+    <a class="back-link" href="{{ url_for('index') }}">← Back to website</a>
+  </form>
+</section>
+{% endblock %}

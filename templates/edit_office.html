@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Office | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">ADMIN PANEL</span>
+        <h1>Edit Office</h1>
+        <p>Update office information and image.</p>
+    </div>
+</section>
+
+<section class="browse-section">
+    <div class="container">
+
+        <div class="form-card">
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label>Office Name *</label>
+                    <input type="text" name="office_name"
+                           value="{{ data.get('office_name', '') }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <input type="text" name="category"
+                           value="{{ data.get('category', '') }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" name="department"
+                           value="{{ data.get('department', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Building *</label>
+                    <input type="text" name="building"
+                           value="{{ data.get('building', '') }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Floor *</label>
+                    <input type="text" name="floor"
+                           value="{{ data.get('floor', '') }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Room *</label>
+                    <input type="text" name="room"
+                           value="{{ data.get('room', '') }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description">{{ data.get('description', '') }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Office Image</label>
+
+                    {% if office['image'] %}
+                    <div class="office-image">
+                        <img src="{{ url_for('static', filename='uploads/' ~ office['image']) }}"
+                             alt="Office Image">
+                    </div>
+                    {% else %}
+                    <p>No image uploaded.</p>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label>Change Office Image (Optional)</label>
+                    <input type="file" name="image"
+                           accept=".jpg,.jpeg,.png,.webp">
+                    <small>JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Office
+                </button>
+
+                <a href="{{ url_for('manage_offices') }}" class="clear-link">
+                    Cancel
+                </a>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

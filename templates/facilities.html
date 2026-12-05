@@ -1,0 +1,159 @@
+
+{% extends "base.html" %}
+
+{% block title %}Campus Facilities | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="container" style="padding-top:35px; padding-bottom:40px;">
+
+   
+<div style="text-align:center; margin-bottom:30px;">
+
+    <h2>Campus Facilities Directory</h2>
+    <p>Explore important facilities available on campus.</p>
+
+    <div style="margin-top:20px; margin-bottom:15px;">
+        <a href="{{ url_for('facility_feedback') }}"
+           style="
+               display:inline-block;
+               background:linear-gradient(135deg, #2563eb, #1d4ed8);
+               color:white;
+               padding:13px 30px;
+               border-radius:8px;
+               text-decoration:none;
+               font-size:15px;
+               font-weight:600;
+               box-shadow:0 4px 10px rgba(37,99,235,0.25);
+           ">
+            ✉ Give Feedback
+        </a>
+    </div>
+
+    <div style="margin-bottom:20px;">
+        <a href="{{ url_for('suggest_facility') }}"
+           style="
+               display:inline-block;
+               background:linear-gradient(135deg, #2563eb, #1d4ed8);
+               color:white;
+               padding:13px 30px;
+               border-radius:8px;
+               text-decoration:none;
+               font-size:15px;
+               font-weight:600;
+               box-shadow:0 4px 10px rgba(37,99,235,0.25);
+           ">
+            + Suggest a New Facility
+        </a>
+    </div>
+
+</div>
+
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px;">
+
+        {% for facility in facilities %}
+
+        <div style="background:white; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+
+            {% if facility['image'] %}
+            <img
+                src="{{ url_for('static', filename='uploads/' + facility['image']) }}"
+                alt="{{ facility['facility_name'] }}"
+                style="width:100%; height:190px; object-fit:cover;">
+            {% else %}
+            <div style="height:190px; background:#f1f5f9; display:flex; align-items:center; justify-content:center;">
+                No Image Available
+            </div>
+            {% endif %}
+
+            <div style="padding:18px;">
+
+                <h3>{{ facility['facility_name'] }}</h3>
+
+                <p><strong>Category:</strong> {{ facility['category'] }}</p>
+
+                <p><strong>Campus:</strong> {{ facility['campus'] }}</p>
+
+                <p><strong>Opening Hours:</strong>
+                    {{ facility['opening_hours'] or 'Not specified' }}
+                </p>
+
+                <p><strong>Contact:</strong>
+                    {{ facility['contact_info'] or 'Not available' }}
+                </p>
+
+                <p style="margin-top:10px;">
+                    {{ facility['description'] or 'No description available.' }}
+                </p>
+                <hr style="margin:18px 0; border:0; border-top:1px solid #e5e7eb;">
+
+<h4 style="color:#1e40af; margin-bottom:12px;">
+    Student Feedback
+</h4>
+
+{% set facility_feedbacks = feedbacks | selectattr('facility_id', 'equalto', facility['id']) | list %}
+
+{% if facility_feedbacks %}
+
+    {% for feedback in facility_feedbacks %}
+
+        <div style="
+            background:#f8fafc;
+            border:1px solid #e2e8f0;
+            border-radius:9px;
+            padding:12px;
+            margin-bottom:10px;
+        ">
+
+            <strong>{{ feedback['student_name'] }}</strong>
+
+            <span style="
+                display:inline-block;
+                background:#dbeafe;
+                color:#1d4ed8;
+                padding:3px 8px;
+                border-radius:12px;
+                font-size:11px;
+                margin-left:5px;
+            ">
+                {{ feedback['feedback_type'] }}
+            </span>
+
+            <p style="margin:8px 0 5px; color:#475569;">
+                {{ feedback['message'] }}
+            </p>
+
+            <small style="color:#94a3b8;">
+                {{ feedback['created_at'] }}
+            </small>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p style="color:#94a3b8; font-size:13px;">
+        No feedback yet. Be the first to share your experience!
+    </p>
+
+{% endif %}
+
+            </div>
+        </div>
+
+        {% else %}
+
+        <p style="text-align:center; grid-column:1/-1;">
+            No campus facilities available yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Teacher | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">ADMIN MANAGEMENT</span>
+        <h1>Add New Teacher</h1>
+        <p>Add teacher information to the campus directory.</p>
+    </div>
+</section>
+
+<section class="form-section container">
+
+    <form method="POST" class="form-card">
+
+        <div class="form-intro">
+            <h2>Teacher Information</h2>
+            <p>Enter the teacher's details below.</p>
+        </div>
+
+        <div class="form-grid">
+
+            <label class="full">
+                Full Name *
+                <input type="text" name="full_name"
+                       value="{{ data.get('full_name', '') }}"
+                       placeholder="Enter teacher name" required>
+            </label>
+
+            <label>
+                Designation *
+                <select name="designation" required>
+                    <option value="">Select Designation</option>
+                    {% for value in ['Professor', 'Associate Professor', 'Assistant Professor', 'Lecturer', 'Assistant Lecturer'] %}
+                    <option value="{{ value }}"
+                        {% if data.get('designation') == value %}selected{% endif %}>
+                        {{ value }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>
+                Department *
+                <input type="text" name="department"
+                       value="{{ data.get('department', '') }}"
+                       placeholder="Example: CSE" required>
+            </label>
+
+            <label>
+                Building *
+                <input type="text" name="building"
+                       value="{{ data.get('building', '') }}"
+                       placeholder="Example: Academic Building" required>
+            </label>
+
+            <label>
+                Office Room *
+                <input type="text" name="room"
+                       value="{{ data.get('room', '') }}"
+                       placeholder="Example: R-501" required>
+            </label>
+
+            <label>
+                Email Address
+                <input type="email" name="email"
+                       value="{{ data.get('email', '') }}"
+                       placeholder="teacher@example.com">
+            </label>
+
+            <label>
+                Contact Number
+                <input type="text" name="phone"
+                       value="{{ data.get('phone', '') }}"
+                       placeholder="Enter phone number">
+            </label>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('manage_teachers') }}" class="btn btn-light">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Save Teacher
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

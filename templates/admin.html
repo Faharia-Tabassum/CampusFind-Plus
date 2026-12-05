@@ -1,0 +1,187 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | CampusFind+{% endblock %}
+
+{% block content %}
+
+<style>
+.admin-hub {
+    padding-top: 45px;
+    padding-bottom: 70px;
+}
+
+.admin-hub-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.admin-hub-heading h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.admin-hub-heading p {
+    color: #64748b;
+}
+
+.admin-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.admin-hub-card {
+    display: block;
+    padding: 28px 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #1e293b;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: 0.25s ease;
+}
+
+.admin-hub-card:hover {
+    transform: translateY(-5px);
+    border-color: #2563eb;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+}
+
+.admin-hub-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    border-radius: 14px;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.admin-hub-card h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.admin-hub-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.admin-hub-arrow {
+    display: block;
+    margin-top: 20px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 850px) {
+    .admin-hub-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-hub-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<section class="page-banner">
+    <div class="container banner-row">
+
+        <div>
+            <div class="eyebrow">CONTROL CENTER</div>
+            <h1>Admin Dashboard</h1>
+            <p>Manage and monitor your campus services.</p>
+        </div>
+
+        <a class="btn btn-light"
+           href="{{ url_for('admin_logout') }}">
+            Log out
+        </a>
+
+    </div>
+</section>
+
+<section class="container admin-hub">
+
+    <div class="admin-hub-heading">
+        <h2>Management Center</h2>
+        <p>Select a section to manage your campus platform.</p>
+    </div>
+
+    <div class="admin-hub-grid">
+
+        <a href="{{ url_for('manage_teachers') }}"
+           class="admin-hub-card">
+
+            <div class="admin-hub-icon">👨‍🏫</div>
+            <h3>Manage Teachers</h3>
+            <p>Add, edit and manage teacher information and directory details.</p>
+            <span class="admin-hub-arrow">Open Section →</span>
+
+        </a>
+
+        <a href="{{ url_for('manage_offices') }}"
+           class="admin-hub-card">
+
+            <div class="admin-hub-icon">🏢</div>
+            <h3>Manage Offices</h3>
+            <p>Manage campus offices, departments and their information.</p>
+            <span class="admin-hub-arrow">Open Section →</span>
+
+        </a>
+
+        <a href="{{ url_for('manage_facilities') }}"
+           class="admin-hub-card">
+
+            <div class="admin-hub-icon">🏫</div>
+            <h3>Manage Facilities</h3>
+            <p>Add and update campus facilities and their details.</p>
+            <span class="admin-hub-arrow">Open Section →</span>
+
+        </a>
+
+        <a href="{{ url_for('manage_lost_found') }}"
+           class="admin-hub-card">
+
+            <div class="admin-hub-icon">📦</div>
+            <h3>Manage Lost & Found</h3>
+            <p>Review, edit and manage all lost and found reports.</p>
+            <span class="admin-hub-arrow">Open Section →</span>
+
+        </a>
+
+        <a href="{{ url_for('manage_facility_feedback') }}"
+           class="admin-hub-card">
+
+            <div class="admin-hub-icon">💬</div>
+            <h3>Manage Feedback</h3>
+            <p>View student feedback, complaints and appreciation.</p>
+            <span class="admin-hub-arrow">Open Section →</span>
+
+        </a>
+
+        <a href="{{ url_for('manage_facility_suggestions') }}"
+           class="admin-hub-card">
+
+            <div class="admin-hub-icon">💡</div>
+            <h3>Manage Suggestions</h3>
+            <p>Review and approve or reject new facility suggestions.</p>
+            <span class="admin-hub-arrow">Open Section →</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Office | CampusFind+{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">ADMIN MANAGEMENT</span>
+        <h1>Add New Office</h1>
+        <p>Add a university office or department location.</p>
+    </div>
+</section>
+
+<section class="container admin-section">
+    <div class="form-card">
+       <form method="POST" action="{{ url_for('add_office') }}" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Office Name *</label>
+                <input type="text" name="office_name"
+                       placeholder="e.g. Registrar Office"
+                       value="{{ data.get('office_name', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category *</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    {% for item in ['Administration', 'Academic', 'Department', 'Student Services', 'Library', 'Laboratory', 'Other'] %}
+                    <option value="{{ item }}"
+                    {% if data.get('category') == item %}selected{% endif %}>
+                        {{ item }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <input type="text" name="department"
+                       placeholder="e.g. CSE"
+                       value="{{ data.get('department', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label>Building Name *</label>
+                <input type="text" name="building"
+                       placeholder="e.g. Academic Building"
+                       value="{{ data.get('building', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Floor *</label>
+                <input type="text" name="floor"
+                       placeholder="e.g. 3rd Floor"
+                       value="{{ data.get('floor', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Room Number *</label>
+                <input type="text" name="room"
+                       placeholder="e.g. R-305"
+                       value="{{ data.get('room', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description"
+                          placeholder="Short description of this office">{{ data.get('description', '') }}</textarea>
+            </div>
+            <div class="form-group">
+    <label>Office Image (Optional)</label>
+    <input type="file" name="image"
+           accept=".jpg,.jpeg,.png,.webp">
+    <small>Upload an office image. JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+</div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('manage_offices') }}" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Office</button>
+            </div>
+
+        </form>
+    </div>
+</section>
+{% endblock %}

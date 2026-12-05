@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Facility Feedback | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="container" style="padding-top:30px; padding-bottom:40px;">
+
+    <div style="margin-bottom:25px;">
+        <h2>Manage Facility Feedback</h2>
+        <p>View feedback and complaints submitted by students.</p>
+    </div>
+
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Facility</th>
+                    <th>Feedback Type</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for feedback in feedbacks %}
+                <tr>
+                    <td>{{ feedback['student_name'] }}</td>
+                    <td>{{ feedback['student_email'] }}</td>
+                    <td>{{ feedback['facility_name'] or 'Facility unavailable' }}</td>
+                    <td>{{ feedback['feedback_type'] }}</td>
+                    <td>{{ feedback['message'] }}</td>
+                    <td>{{ feedback['created_at'] }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align:center;">
+                        No feedback submitted yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

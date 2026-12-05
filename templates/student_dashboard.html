@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="container browse-section">
+
+    <div style="margin-bottom: 35px;">
+        <div class="eyebrow dark-eyebrow">STUDENT PORTAL</div>
+        <h2>Welcome, {{ session.get('student_name', 'Student') }}!</h2>
+        <p class="muted">Explore your campus services from one place.</p>
+    </div>
+
+    <div class="item-grid">
+
+        <a href="{{ url_for('lost_found') }}" class="service-card">
+            <h3>🔎 Lost & Found</h3>
+            <p>Find lost items and explore found-item reports.</p>
+        </a>
+
+        <a href="{{ url_for('report_item') }}" class="service-card">
+            <h3>📝 Report Item</h3>
+            <p>Submit a report about a lost or found item.</p>
+        </a>
+
+        <a href="{{ url_for('teacher_directory') }}" class="service-card">
+            <h3>👨‍🏫 Teachers</h3>
+            <p>Find teacher information and contact details.</p>
+        </a>
+
+        <a href="{{ url_for('office_directory') }}" class="service-card">
+            <h3>🏢 Offices</h3>
+            <p>Explore university offices and departments.</p>
+        </a>
+
+        <a href="{{ url_for('facilities_directory') }}" class="service-card">
+            <h3>🏫 Facilities</h3>
+            <p>Discover important campus facilities.</p>
+        </a>
+
+        <a href="{{ url_for('facility_feedback') }}" class="service-card">
+            <h3>💬 Give Feedback</h3>
+            <p>Share your experience about campus facilities.</p>
+        </a>
+
+        <a href="{{ url_for('suggest_facility') }}" class="service-card">
+            <h3>✨ Suggest Facility</h3>
+            <p>Suggest a new facility for your campus.</p>
+        </a>
+
+    </div>
+
+    <div style="margin-top: 30px;">
+        <a href="{{ url_for('student_logout') }}" class="btn btn-primary">
+            Logout
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

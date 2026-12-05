@@ -1,0 +1,135 @@
+
+{% extends "base.html" %}
+
+{% block title %}Lost & Found | CampusFind+{% endblock %}
+
+{% block content %}
+
+<section class="container browse-section">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow dark-eyebrow">COMMUNITY LISTINGS</div>
+      <h2>Lost & Found Reports</h2>
+      <p class="muted">
+        Search for lost or found items around your campus.
+      </p>
+    </div>
+
+    <a class="text-link" href="{{ url_for('report_item') }}">
+      Post a report →
+    </a>
+  </div>
+
+  <!-- SEARCH AND FILTER -->
+  <form class="filter-panel" method="get" action="{{ url_for('lost_found') }}">
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input type="search" name="q" value="{{ q }}"
+      placeholder="Search by item, details or location...">
+    </div>
+
+    <select name="status">
+      <option value="">All reports</option>
+      <option value="Lost" {% if status == 'Lost' %}selected{% endif %}>Lost items</option>
+      <option value="Found" {% if status == 'Found' %}selected{% endif %}>Found items</option>
+    </select>
+
+    <select name="category">
+      <option value="">All categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if category == cat %}selected{% endif %}>
+          {{ cat }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button class="btn btn-dark" type="submit">Search</button>
+
+    {% if q or status or category %}
+      <a class="clear-link" href="{{ url_for('lost_found') }}">Clear</a>
+    {% endif %}
+
+  </form>
+
+  <div class="results-line">
+    <span>
+      <strong>{{ items|length }}</strong>
+      report{% if items|length != 1 %}s{% endif %} found
+    </span>
+
+    <span class="live-label">
+      <span class="dot"></span>
+      Community board
+    </span>
+  </div>
+
+  {% if items %}
+
+    <div class="item-grid">
+
+      {% for item in items %}
+
+        <article class="item-card">
+
+          <div class="card-top">
+            <span class="status-badge {{ item.status|lower }}">
+              {{ item.status }}
+            </span>
+            <span class="category">{{ item.category }}</span>
+          </div>
+
+          {% if item.image %}
+            <div class="item-image">
+              <img
+                src="{{ url_for('static', filename='uploads/' ~ item.image) }}"
+                alt="{{ item.title }}"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+
+          <div class="item-symbol">
+            {{ '⌕' if item.status == 'Lost' else '✓' }}
+          </div>
+
+          <h3>{{ item.title }}</h3>
+
+          <p class="item-description">
+            {{ item.description|truncate(115) }}
+          </p>
+
+          <div class="item-meta">
+            <span>⌖ {{ item.location }}</span>
+            <span>▦ {{ item.item_date }}</span>
+          </div>
+
+          <a class="card-link"
+          href="{{ url_for('item_detail', item_id=item.id) }}">
+            View details →
+          </a>
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+
+  {% else %}
+
+    <div class="empty-state">
+      <div class="empty-icon">⌕</div>
+      <h3>No reports found</h3>
+      <p>Try a different search, or be the first to report an item.</p>
+
+      <a class="btn btn-primary" href="{{ url_for('report_item') }}">
+        Create a report
+      </a>
+    </div>
+
+  {% endif %}
+
+</section>
+
+{% endblock %}
